@@ -8,11 +8,22 @@ using StockTicker.Client.Network;
 using StockTicker.Shared.Protocol;
 
 int pass = 0, fail = 0;
+// chạy với tham số --verbose để in thêm log của client dưới mỗi test (dùng làm minh chứng)
+bool verbose = args.Contains("--verbose");
+List<string>? currentLog = null;
 
 void Check(string name, bool ok, string detail = "")
 {
     if (ok) pass++; else fail++;
     Console.WriteLine($"[{(ok ? "PASS" : "FAIL")}] {name}{(detail == "" ? "" : " - " + detail)}");
+    if (verbose && currentLog != null)
+    {
+        lock (currentLog)
+        {
+            foreach (var l in currentLog) Console.WriteLine("       | " + l);
+            currentLog.Clear();
+        }
+    }
 }
 
 static StockQuote Q(string s, decimal p, decimal c = 0) =>
@@ -29,9 +40,16 @@ static async Task<bool> WaitUntil(Func<bool> cond, int ms = 3000)
     return cond();
 }
 
-ClientConnection NewClient(List<string> log, int receiveTimeoutSec = 15)
+ClientConnection NewClient(List<string> log, int receiveTimeoutSec = 15, bool autoReconnect = false, int maxAttempts = 0)
 {
-    var c = new ClientConnection { ReceiveTimeout = TimeSpan.FromSeconds(receiveTimeoutSec) };
+    var c = new ClientConnection
+    {
+        ReceiveTimeout = TimeSpan.FromSeconds(receiveTimeoutSec),
+        AutoReconnect = autoReconnect,
+        ReconnectDelays = new[] { TimeSpan.FromMilliseconds(200), TimeSpan.FromMilliseconds(300) },
+        MaxReconnectAttempts = maxAttempts,
+    };
+    currentLog = log;
     c.Log += s => { lock (log) log.Add(s); };
     c.StateChanged += (st, m) => { lock (log) log.Add($"[STATE] {st}: {m}"); };
     return c;
@@ -168,6 +186,99 @@ await using (var server = new FakeServer())
     Check("TC15 UPDATE trước SNAPSHOT bị bỏ qua", r == UpdateResult.IgnoredNoSnapshot && store.Count == 0, r.ToString());
 }
 
+// TC16: mất kết nối -> tự kết nối lại khi server chạy lại, nhận SNAPSHOT mới
+{
+    int port;
+    var log = new List<string>();
+    var c = NewClient(log, autoReconnect: true);
+    var states = new List<ConnectionState>();
+    c.StateChanged += (st, _) => { lock (states) states.Add(st); };
+    await using (var serverA = new FakeServer())
+    {
+        port = serverA.Port;
+        await c.ConnectAsync("127.0.0.1", port, "Trung");
+        await serverA.ReadAsync();
+        await serverA.SendAsync(new Message { Type = MessageTypes.Snapshot, Seq = 50, ServerTime = Message.NowMs(), Items = new() { Q("AAA", 10m) } });
+        await WaitUntil(() => c.Store.LastSeq == 50);
+        serverA.StopAll();   // server tắt hẳn
+    }
+    bool reconnecting = await WaitUntil(() => c.State == ConnectionState.Reconnecting);
+    await Task.Delay(700);   // để client thử lại vài lần khi server chưa chạy
+    await using var serverB = new FakeServer(port);
+    bool back = await WaitUntil(() => c.State == ConnectionState.Connected, 5000);
+    var hello = back ? await serverB.ReadAsync() : null;
+    await serverB.SendAsync(new Message { Type = MessageTypes.Snapshot, Seq = 1, ServerTime = Message.NowMs(), Items = new() { Q("AAA", 11m), Q("BBB", 20m) } });
+    await WaitUntil(() => c.Store.LastSeq == 1);
+    int tries = log.Count(l => l.Contains("thất bại"));
+    Check("TC16 Mất kết nối -> tự kết nối lại, nạp SNAPSHOT mới", reconnecting && back && hello?.Type == MessageTypes.Hello && c.Store.Count == 2,
+        $"thử thất bại {tries} lần trước khi server chạy lại; {log.LastOrDefault(l => l.Contains("Kết nối lại thành công"))}");
+    await c.DisconnectAsync();
+}
+
+// TC17: đang thử kết nối lại mà người dùng bấm Ngắt -> dừng hẳn
+{
+    var log = new List<string>();
+    var c = NewClient(log, autoReconnect: true);
+    await using (var server = new FakeServer())
+    {
+        await c.ConnectAsync("127.0.0.1", server.Port, "Trung");
+        await server.ReadAsync();
+        server.StopAll();
+    }
+    await WaitUntil(() => c.State == ConnectionState.Reconnecting);
+    await c.DisconnectAsync();
+    int before = log.Count(l => l.Contains("thất bại"));
+    await Task.Delay(1000);
+    int after = log.Count(l => l.Contains("thất bại"));
+    Check("TC17 Bấm Ngắt khi đang kết nối lại thì dừng thử lại", c.State == ConnectionState.Disconnected && before == after,
+        $"state={c.State}, số lần thử không tăng ({before} -> {after})");
+}
+
+// TC18: giới hạn số lần thử lại
+{
+    var log = new List<string>();
+    var c = NewClient(log, autoReconnect: true, maxAttempts: 2);
+    await using (var server = new FakeServer())
+    {
+        await c.ConnectAsync("127.0.0.1", server.Port, "Trung");
+        await server.ReadAsync();
+        server.StopAll();
+    }
+    bool ok = await WaitUntil(() => c.State == ConnectionState.Disconnected && log.Any(l => l.Contains("Đã thử kết nối lại")), 5000);
+    Check("TC18 Hết số lần thử lại (2) thì dừng", ok, log.LastOrDefault(l => l.StartsWith("[STATE]")) ?? "");
+}
+
+// TC19: đo message/giây và độ trễ khi nhận dữ liệu thật qua mạng
+await using (var server = new FakeServer())
+{
+    var log = new List<string>();
+    var c = NewClient(log);
+    await c.ConnectAsync("127.0.0.1", server.Port, "Trung");
+    await server.ReadAsync();
+    await server.SendAsync(new Message { Type = MessageTypes.Snapshot, Seq = 0, ServerTime = Message.NowMs() - 5, Items = new() { Q("AAA", 10m) } });
+    for (int i = 1; i <= 20; i++)
+    {
+        // giả lập server gửi lúc 5 ms trước
+        await server.SendAsync(new Message { Type = MessageTypes.Update, Seq = i, ServerTime = Message.NowMs() - 5, Items = new() { Q("AAA", 10m + i / 100m) } });
+        await Task.Delay(10);
+    }
+    await WaitUntil(() => c.Store.LastSeq == 20);
+    var st = c.Stats.Snapshot(Message.NowMs());
+    Check("TC19 Đo msg/s, KB/s, độ trễ", st.TotalMessages == 21 && st.MessagesPerSecond > 0 && st.AvgLatencyMs >= 5,
+        $"tổng={st.TotalMessages}, {st.MessagesPerSecond:0.0} msg/s, {st.KBPerSecond:0.00} KB/s, trễ TB={st.AvgLatencyMs:0.0} ms, max={st.MaxLatencyMs:0.0} ms");
+    await c.DisconnectAsync();
+}
+
+// TC20: ClientStats tính đúng trên cửa sổ 1 giây
+{
+    var s = new ClientStats();
+    for (int i = 0; i < 10; i++)
+        s.Record(100, serverTimeMs: 1000 + i * 100 - 20, nowMs: 1000 + i * 100);   // mỗi 100 ms 1 message, trễ 20 ms
+    var st = s.Snapshot(2000);   // cửa sổ (1000, 2000] -> 9 message
+    Check("TC20 ClientStats tính theo cửa sổ 1 giây", st.MessagesPerSecond == 9 && st.AvgLatencyMs == 20 && st.TotalMessages == 10,
+        $"{st.MessagesPerSecond} msg/s, trễ TB={st.AvgLatencyMs} ms, tổng={st.TotalMessages}");
+}
+
 Console.WriteLine($"\nKết quả: {pass} PASS, {fail} FAIL");
 return fail == 0 ? 0 : 1;
 
@@ -180,9 +291,9 @@ sealed class FakeServer : IAsyncDisposable
     private readonly Task _acceptTask;
     public int Port { get; }
 
-    public FakeServer()
+    public FakeServer(int port = 0)
     {
-        _listener = new TcpListener(IPAddress.Loopback, 0);
+        _listener = new TcpListener(IPAddress.Loopback, port);
         _listener.Start();
         Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
         _acceptTask = Task.Run(async () =>
@@ -251,9 +362,16 @@ sealed class FakeServer : IAsyncDisposable
         _client.Close();
     }
 
+    /// <summary>Tắt hẳn server: ngắt client đang nối và ngừng lắng nghe.</summary>
+    public void StopAll()
+    {
+        try { if (_client != null) Abort(); } catch { }
+        _listener.Stop();
+    }
+
     public async ValueTask DisposeAsync()
     {
-        try { await _acceptTask; } catch { }
+        if (_acceptTask.IsCompleted) { try { await _acceptTask; } catch { } }
         try { _client?.Close(); } catch { }
         _listener.Stop();
     }
