@@ -5,7 +5,7 @@ namespace StockTicker.Client.Network;
 
 /// <summary>
 /// Phần mạng của Client: kết nối tới server, gửi HELLO, nhận SNAPSHOT rồi UPDATE,
-/// trả lời PING, phát hiện server im lặng quá lâu.
+/// trả lời PING, phát hiện server im lặng quá lâu, tự kết nối lại khi mất kết nối.
 /// Lưu ý cho phần GUI: các event được gọi từ luồng nền, GUI phải dùng Invoke/BeginInvoke
 /// trước khi đụng tới control.
 /// </summary>
@@ -19,75 +19,106 @@ public sealed class ClientConnection : IAsyncDisposable
 
     public ConnectionState State { get; private set; } = ConnectionState.Disconnected;
     public MarketDataStore Store { get; } = new();
+    public ClientStats Stats { get; } = new();
 
     public TimeSpan ConnectTimeout { get; init; } = TimeSpan.FromSeconds(5);
     /// <summary>Không nhận được gì (kể cả PING) trong khoảng này thì coi như mất kết nối.</summary>
     public TimeSpan ReceiveTimeout { get; init; } = TimeSpan.FromSeconds(15);
 
+    /// <summary>Mất kết nối giữa chừng thì tự kết nối lại (lỗi ngay lần kết nối đầu thì không).</summary>
+    public bool AutoReconnect { get; init; } = true;
+    /// <summary>Thời gian chờ trước mỗi lần thử lại; hết danh sách thì dùng mãi giá trị cuối.</summary>
+    public TimeSpan[] ReconnectDelays { get; init; } =
+        { TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(4), TimeSpan.FromSeconds(8) };
+    /// <summary>0 = thử lại đến khi người dùng bấm Ngắt.</summary>
+    public int MaxReconnectAttempts { get; init; } = 0;
+
+    public string Host { get; private set; } = "";
+    public int Port { get; private set; }
+    public string ClientName { get; private set; } = "";
+
     private TcpClient? _tcp;
     private NetworkStream? _stream;
-    private CancellationTokenSource? _cts;
+    private CancellationTokenSource? _connCts;      // của 1 lần kết nối
+    private CancellationTokenSource? _sessionCts;   // từ lúc bấm Kết nối tới lúc bấm Ngắt
     private Task? _receiveTask;
+    private Task? _reconnectTask;
     private readonly SemaphoreSlim _sendLock = new(1, 1);
 
     public async Task<bool> ConnectAsync(string host, int port, string clientName, CancellationToken ct = default)
     {
-        if (State is ConnectionState.Connected or ConnectionState.Connecting)
+        if (State is ConnectionState.Connected or ConnectionState.Connecting or ConnectionState.Reconnecting)
             throw new InvalidOperationException("Đang kết nối rồi");
         if (string.IsNullOrWhiteSpace(host) || port < 1 || port > 65535)
         {
             SetState(ConnectionState.Error, "IP hoặc port không hợp lệ");
             return false;
         }
-        if (string.IsNullOrWhiteSpace(clientName)) clientName = Environment.MachineName;
 
-        SetState(ConnectionState.Connecting, $"Đang kết nối tới {host}:{port}...");
+        Host = host.Trim();
+        Port = port;
+        ClientName = string.IsNullOrWhiteSpace(clientName) ? Environment.MachineName : clientName.Trim();
         Store.Clear();
-        _tcp = new TcpClient { NoDelay = true };
+        Stats.Reset();
+        _sessionCts?.Dispose();
+        _sessionCts = new CancellationTokenSource();
 
+        SetState(ConnectionState.Connecting, $"Đang kết nối tới {Host}:{Port}...");
+        string? error = await TryOpenAsync(ct);
+        if (error != null)
+        {
+            SetState(ConnectionState.Error, error);
+            return false;
+        }
+        SetState(ConnectionState.Connected, $"Đã kết nối {Host}:{Port}");
+        return true;
+    }
+
+    /// <summary>Mở TCP, gửi HELLO, chạy vòng nhận. Trả về null nếu thành công, ngược lại là câu báo lỗi.</summary>
+    private async Task<string?> TryOpenAsync(CancellationToken ct)
+    {
+        _tcp = new TcpClient { NoDelay = true };
         using (var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct))
         {
             timeout.CancelAfter(ConnectTimeout);
             try
             {
-                await _tcp.ConnectAsync(host, port, timeout.Token);
+                await _tcp.ConnectAsync(Host, Port, timeout.Token);
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
                 CloseSocket();
-                SetState(ConnectionState.Error, $"Hết thời gian kết nối ({ConnectTimeout.TotalSeconds:0}s)");
-                return false;
+                return $"Hết thời gian kết nối ({ConnectTimeout.TotalSeconds:0}s)";
             }
             catch (SocketException ex)
             {
                 CloseSocket();
-                SetState(ConnectionState.Error, $"Không kết nối được: {ex.SocketErrorCode}");
-                return false;
+                return $"Không kết nối được: {ex.SocketErrorCode}";
             }
         }
 
         _stream = _tcp.GetStream();
         try
         {
-            await SendAsync(Message.Hello(clientName), ct);
+            await SendAsync(Message.Hello(ClientName), ct);
         }
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
         {
             CloseSocket();
-            SetState(ConnectionState.Error, "Gửi HELLO thất bại: " + ex.Message);
-            return false;
+            return "Gửi HELLO thất bại: " + ex.Message;
         }
 
-        _cts = new CancellationTokenSource();
-        var token = _cts.Token;
+        _connCts?.Dispose();
+        _connCts = new CancellationTokenSource();
+        var token = _connCts.Token;
         _receiveTask = Task.Run(() => ReceiveLoopAsync(token));
-        SetState(ConnectionState.Connected, $"Đã kết nối {host}:{port}");
-        return true;
+        return null;
     }
 
     private async Task ReceiveLoopAsync(CancellationToken token)
     {
         string reason = "Server đã đóng kết nối";
+        bool serverSaidBye = false;
         try
         {
             while (!token.IsCancellationRequested)
@@ -115,10 +146,14 @@ public sealed class ClientConnection : IAsyncDisposable
                     WriteLog("Bỏ qua message lỗi: " + error);
                     continue;
                 }
-                await HandleMessageAsync(msg!, token);
-                if (msg!.Type == MessageTypes.Bye)
+                if (msg!.Type is MessageTypes.Snapshot or MessageTypes.Update)
+                    Stats.Record(payload.Length + 4, msg.ServerTime, Message.NowMs());
+
+                await HandleMessageAsync(msg, token);
+                if (msg.Type == MessageTypes.Bye)
                 {
                     reason = "Server chủ động ngắt kết nối";
+                    serverSaidBye = true;
                     break;
                 }
             }
@@ -141,7 +176,57 @@ public sealed class ClientConnection : IAsyncDisposable
         if (token.IsCancellationRequested) return;
         CloseSocket();
         WriteLog(reason);
-        SetState(ConnectionState.Disconnected, reason);
+
+        var session = _sessionCts;
+        if (AutoReconnect && !serverSaidBye && session is { IsCancellationRequested: false })
+        {
+            _reconnectTask = Task.Run(() => ReconnectLoopAsync(reason, session.Token));
+        }
+        else
+        {
+            SetState(ConnectionState.Disconnected, reason);
+        }
+    }
+
+    private async Task ReconnectLoopAsync(string reason, CancellationToken session)
+    {
+        int attempt = 0;
+        while (!session.IsCancellationRequested)
+        {
+            attempt++;
+            if (MaxReconnectAttempts > 0 && attempt > MaxReconnectAttempts)
+            {
+                SetState(ConnectionState.Disconnected, $"{reason}. Đã thử kết nối lại {MaxReconnectAttempts} lần không được");
+                return;
+            }
+
+            var delay = ReconnectDelays.Length == 0 ? TimeSpan.FromSeconds(2)
+                : ReconnectDelays[Math.Min(attempt - 1, ReconnectDelays.Length - 1)];
+            SetState(ConnectionState.Reconnecting, $"{reason}. Thử kết nối lại lần {attempt} sau {delay.TotalSeconds:0.#}s...");
+            try
+            {
+                await Task.Delay(delay, session);
+            }
+            catch (OperationCanceledException)
+            {
+                return;   // người dùng bấm Ngắt trong lúc chờ
+            }
+
+            string? error = await TryOpenAsync(session);
+            if (session.IsCancellationRequested)
+            {
+                CloseSocket();
+                return;
+            }
+            if (error == null)
+            {
+                // server sẽ gửi SNAPSHOT mới sau HELLO, bảng giá được nạp lại từ đầu
+                WriteLog($"Kết nối lại thành công sau {attempt} lần thử");
+                SetState(ConnectionState.Connected, $"Đã kết nối lại {Host}:{Port}");
+                return;
+            }
+            WriteLog($"Lần thử {attempt} thất bại: {error}");
+        }
     }
 
     private async Task HandleMessageAsync(Message msg, CancellationToken token)
@@ -214,9 +299,11 @@ public sealed class ClientConnection : IAsyncDisposable
         }
     }
 
-    /// <summary>Người dùng bấm Ngắt hoặc đóng form: gửi BYE rồi đóng socket.</summary>
+    /// <summary>Người dùng bấm Ngắt hoặc đóng form: dừng kết nối lại, gửi BYE rồi đóng socket.</summary>
     public async Task DisconnectAsync()
     {
+        _sessionCts?.Cancel();   // dừng vòng kết nối lại nếu đang chạy
+
         if (_stream != null && State == ConnectionState.Connected)
         {
             try
@@ -230,15 +317,17 @@ public sealed class ClientConnection : IAsyncDisposable
             }
         }
 
-        _cts?.Cancel();
+        _connCts?.Cancel();
         CloseSocket();
-        if (_receiveTask != null)
+        foreach (var task in new[] { _receiveTask, _reconnectTask })
         {
-            try { await _receiveTask; } catch { /* vòng nhận đã tự xử lý lỗi */ }
-            _receiveTask = null;
+            if (task == null) continue;
+            try { await task; } catch { /* lỗi đã được xử lý bên trong */ }
         }
-        _cts?.Dispose();
-        _cts = null;
+        _receiveTask = null;
+        _reconnectTask = null;
+        _connCts?.Dispose();
+        _connCts = null;
         SetState(ConnectionState.Disconnected, "Đã ngắt kết nối");
     }
 
@@ -261,6 +350,7 @@ public sealed class ClientConnection : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         await DisconnectAsync();
+        _sessionCts?.Dispose();
         _sendLock.Dispose();
     }
 }
