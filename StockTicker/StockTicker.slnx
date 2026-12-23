@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StockTicker.Client/StockTicker.Client.csproj" />
+  <Project Path="StockTicker.LoadTest/StockTicker.LoadTest.csproj" />
+  <Project Path="StockTicker.Server/StockTicker.Server.csproj" />
+  <Project Path="StockTicker.Shared/StockTicker.Shared.csproj" />
+</Solution>
