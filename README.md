@@ -11,10 +11,10 @@
 | STT | Họ và Tên | GitHub Username | Vai trò chính |
 | :--- | :--- | :--- | :--- |
 | 1 | Vũ Minh Anh | `vumanh202` | Trưởng nhóm – Shared, protocol, tích hợp |
-| 2 | Nguyễn Phạm Thành Ân | `[username]` | Server – mạng |
-| 3 | Nguyễn Đào Quốc Khánh | `[username]` | Server – dữ liệu & đo hiệu năng |
-| 4 | Võ Minh Anh Khôi | `[username]` | Server – giao diện |
-| 5 | Phạm Ngọc Trung | `[username]` | Client – mạng |
+| 2 | Nguyễn Phạm Thành Ân | `[thanhannguyen332006-stack]` | Server – mạng |
+| 3 | Nguyễn Đào Quốc Khánh | `[KhanhCODER7925]` | Server – dữ liệu & đo hiệu năng |
+| 4 | Võ Minh Anh Khôi | `[vominhanhkhoi]` | Server – giao diện |
+| 5 | Phạm Ngọc Trung | `[Phạm Trung 9017]` | Client – mạng |
 | 6 | Nguyễn Thị Ánh Tuyết | `[username]` | Client – giao diện |
 
 ## 3. Kiến trúc hệ thống & Giao thức
