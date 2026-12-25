@@ -33,18 +33,23 @@
             label_port = new Label();
             textBox_port = new TextBox();
             button_start = new Button();
-            button_stop = new Button();
-            label_status = new Label();
             splitContainer1 = new SplitContainer();
-            groupBox2 = new GroupBox();
-            groupBox1 = new GroupBox();
+            groupBox5 = new GroupBox();
             groupBox4 = new GroupBox();
+            dataGridView1 = new DataGridView();
+            groupBox2 = new GroupBox();
+            label_ServerStatus = new Label();
+            groupBox1 = new GroupBox();
             groupBox3 = new GroupBox();
             richTextBox1 = new RichTextBox();
+            button_parameterApply = new Button();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
+            groupBox5.SuspendLayout();
+            groupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox2.SuspendLayout();
             groupBox1.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -84,34 +89,20 @@
             // 
             // button_start
             // 
-            button_start.Location = new Point(259, 26);
+            button_start.BackColor = Color.ForestGreen;
+            button_start.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_start.ForeColor = Color.White;
+            button_start.Location = new Point(363, 26);
             button_start.Name = "button_start";
-            button_start.Size = new Size(116, 64);
+            button_start.Size = new Size(130, 70);
             button_start.TabIndex = 4;
-            button_start.Text = "Start";
-            button_start.UseVisualStyleBackColor = true;
-            // 
-            // button_stop
-            // 
-            button_stop.Location = new Point(381, 26);
-            button_stop.Name = "button_stop";
-            button_stop.Size = new Size(116, 64);
-            button_stop.TabIndex = 5;
-            button_stop.Text = "Stop";
-            button_stop.UseVisualStyleBackColor = true;
-            // 
-            // label_status
-            // 
-            label_status.AutoSize = true;
-            label_status.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label_status.Location = new Point(49, 47);
-            label_status.Name = "label_status";
-            label_status.Size = new Size(91, 25);
-            label_status.TabIndex = 7;
-            label_status.Text = "STOPPED";
+            button_start.Text = "START";
+            button_start.UseVisualStyleBackColor = false;
+            button_start.Click += button_start_Click;
             // 
             // splitContainer1
             // 
+            splitContainer1.BorderStyle = BorderStyle.FixedSingle;
             splitContainer1.Dock = DockStyle.Fill;
             splitContainer1.Location = new Point(0, 0);
             splitContainer1.Name = "splitContainer1";
@@ -119,26 +110,68 @@
             // 
             // splitContainer1.Panel1
             // 
+            splitContainer1.Panel1.Controls.Add(groupBox5);
+            splitContainer1.Panel1.Controls.Add(groupBox4);
             splitContainer1.Panel1.Controls.Add(groupBox2);
             splitContainer1.Panel1.Controls.Add(groupBox1);
             // 
             // splitContainer1.Panel2
             // 
-            splitContainer1.Panel2.Controls.Add(groupBox4);
             splitContainer1.Panel2.Controls.Add(groupBox3);
-            splitContainer1.Size = new Size(732, 503);
-            splitContainer1.SplitterDistance = 321;
+            splitContainer1.Size = new Size(732, 703);
+            splitContainer1.SplitterDistance = 517;
             splitContainer1.TabIndex = 8;
+            // 
+            // groupBox5
+            // 
+            groupBox5.Controls.Add(button_parameterApply);
+            groupBox5.Location = new Point(11, 127);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new Size(708, 150);
+            groupBox5.TabIndex = 11;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "Thông số";
+            // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(dataGridView1);
+            groupBox4.Dock = DockStyle.Bottom;
+            groupBox4.Location = new Point(0, 340);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(730, 175);
+            groupBox4.TabIndex = 10;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "Clients List";
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Dock = DockStyle.Fill;
+            dataGridView1.Location = new Point(3, 23);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.Size = new Size(724, 149);
+            dataGridView1.TabIndex = 0;
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(label_status);
-            groupBox2.Location = new Point(527, 12);
+            groupBox2.Controls.Add(label_ServerStatus);
+            groupBox2.Location = new Point(526, 11);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(193, 110);
             groupBox2.TabIndex = 9;
             groupBox2.TabStop = false;
             groupBox2.Text = "Server Status";
+            // 
+            // label_ServerStatus
+            // 
+            label_ServerStatus.AutoSize = true;
+            label_ServerStatus.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label_ServerStatus.Location = new Point(29, 43);
+            label_ServerStatus.Name = "label_ServerStatus";
+            label_ServerStatus.Size = new Size(139, 38);
+            label_ServerStatus.TabIndex = 10;
+            label_ServerStatus.Text = "STOPPED";
             // 
             // groupBox1
             // 
@@ -147,31 +180,20 @@
             groupBox1.Controls.Add(textBox_port);
             groupBox1.Controls.Add(button_start);
             groupBox1.Controls.Add(label_port);
-            groupBox1.Controls.Add(button_stop);
-            groupBox1.Location = new Point(12, 12);
+            groupBox1.Location = new Point(11, 11);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(509, 110);
             groupBox1.TabIndex = 8;
             groupBox1.TabStop = false;
             groupBox1.Text = "Settings";
             // 
-            // groupBox4
-            // 
-            groupBox4.Dock = DockStyle.Right;
-            groupBox4.Location = new Point(539, 0);
-            groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(193, 178);
-            groupBox4.TabIndex = 1;
-            groupBox4.TabStop = false;
-            groupBox4.Text = "User List";
-            // 
             // groupBox3
             // 
             groupBox3.Controls.Add(richTextBox1);
-            groupBox3.Dock = DockStyle.Left;
+            groupBox3.Dock = DockStyle.Fill;
             groupBox3.Location = new Point(0, 0);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(533, 178);
+            groupBox3.Size = new Size(730, 180);
             groupBox3.TabIndex = 0;
             groupBox3.TabStop = false;
             groupBox3.Text = "Server Log";
@@ -181,15 +203,25 @@
             richTextBox1.Dock = DockStyle.Fill;
             richTextBox1.Location = new Point(3, 23);
             richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(527, 152);
+            richTextBox1.Size = new Size(724, 154);
             richTextBox1.TabIndex = 0;
             richTextBox1.Text = "";
+            // 
+            // button_parameterApply
+            // 
+            button_parameterApply.Location = new Point(558, 26);
+            button_parameterApply.Name = "button_parameterApply";
+            button_parameterApply.Size = new Size(125, 50);
+            button_parameterApply.TabIndex = 0;
+            button_parameterApply.Text = "Apply";
+            button_parameterApply.UseVisualStyleBackColor = true;
             // 
             // StockTickerServer
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(732, 503);
+            AutoSize = true;
+            ClientSize = new Size(732, 703);
             Controls.Add(splitContainer1);
             Name = "StockTickerServer";
             Text = "Stock Ticker Server";
@@ -197,6 +229,9 @@
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
+            groupBox5.ResumeLayout(false);
+            groupBox4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             groupBox1.ResumeLayout(false);
@@ -212,13 +247,15 @@
         private Label label_port;
         private TextBox textBox_port;
         private Button button_start;
-        private Button button_stop;
-        private Label label_status;
         private SplitContainer splitContainer1;
         private GroupBox groupBox2;
         private GroupBox groupBox1;
-        private GroupBox groupBox4;
         private GroupBox groupBox3;
         private RichTextBox richTextBox1;
+        private Label label_ServerStatus;
+        private GroupBox groupBox4;
+        private DataGridView dataGridView1;
+        private GroupBox groupBox5;
+        private Button button_parameterApply;
     }
 }
