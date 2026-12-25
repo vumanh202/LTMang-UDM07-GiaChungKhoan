@@ -1,0 +1,28 @@
+C:\VSCode\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.exe
+C:\VSCode\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.deps.json
+C:\VSCode\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.runtimeconfig.json
+C:\VSCode\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.dll
+C:\VSCode\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.pdb
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.GeneratedMSBuildEditorConfig.editorconfig
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.AssemblyInfoInputs.cache
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.AssemblyInfo.cs
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.csproj.CoreCompileInputs.cache
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.dll
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\refint\StockServer.dll
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.pdb
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.genruntimeconfig.cache
+C:\VSCode\StockRealtime\StockServer\obj\Debug\net8.0\ref\StockServer.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.exe
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.deps.json
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.runtimeconfig.json
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\bin\Debug\net8.0\StockServer.pdb
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.AssemblyInfoInputs.cache
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.AssemblyInfo.cs
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.csproj.CoreCompileInputs.cache
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\refint\StockServer.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.pdb
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\StockServer.genruntimeconfig.cache
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockServer\obj\Debug\net8.0\ref\StockServer.dll

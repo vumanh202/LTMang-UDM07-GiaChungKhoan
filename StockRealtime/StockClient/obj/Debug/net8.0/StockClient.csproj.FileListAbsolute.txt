@@ -1,0 +1,28 @@
+C:\VSCode\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.exe
+C:\VSCode\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.deps.json
+C:\VSCode\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.runtimeconfig.json
+C:\VSCode\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.dll
+C:\VSCode\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.pdb
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.GeneratedMSBuildEditorConfig.editorconfig
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.AssemblyInfoInputs.cache
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.AssemblyInfo.cs
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.csproj.CoreCompileInputs.cache
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.dll
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\refint\StockClient.dll
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.pdb
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.genruntimeconfig.cache
+C:\VSCode\StockRealtime\StockClient\obj\Debug\net8.0\ref\StockClient.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.exe
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.deps.json
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.runtimeconfig.json
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\bin\Debug\net8.0\StockClient.pdb
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.AssemblyInfoInputs.cache
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.AssemblyInfo.cs
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.csproj.CoreCompileInputs.cache
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\refint\StockClient.dll
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.pdb
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\StockClient.genruntimeconfig.cache
+C:\Users\Thanh An\OneDrive\Desktop\Nguyễn Phạm Thành Ân\StockRealtime\StockClient\obj\Debug\net8.0\ref\StockClient.dll
