@@ -35,6 +35,11 @@
             button_start = new Button();
             splitContainer1 = new SplitContainer();
             groupBox5 = new GroupBox();
+            textBox_quantity = new TextBox();
+            textBox_freq = new TextBox();
+            label_quantity = new Label();
+            label_freq = new Label();
+            button_parameterApply = new Button();
             groupBox4 = new GroupBox();
             dataGridView1 = new DataGridView();
             groupBox2 = new GroupBox();
@@ -42,7 +47,6 @@
             groupBox1 = new GroupBox();
             groupBox3 = new GroupBox();
             richTextBox1 = new RichTextBox();
-            button_parameterApply = new Button();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -124,13 +128,59 @@
             // 
             // groupBox5
             // 
+            groupBox5.Controls.Add(textBox_quantity);
+            groupBox5.Controls.Add(textBox_freq);
+            groupBox5.Controls.Add(label_quantity);
+            groupBox5.Controls.Add(label_freq);
             groupBox5.Controls.Add(button_parameterApply);
             groupBox5.Location = new Point(11, 127);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(708, 150);
+            groupBox5.Size = new Size(708, 120);
             groupBox5.TabIndex = 11;
             groupBox5.TabStop = false;
             groupBox5.Text = "Thông số";
+            // 
+            // textBox_quantity
+            // 
+            textBox_quantity.Location = new Point(90, 74);
+            textBox_quantity.Name = "textBox_quantity";
+            textBox_quantity.Size = new Size(125, 27);
+            textBox_quantity.TabIndex = 4;
+            // 
+            // textBox_freq
+            // 
+            textBox_freq.Location = new Point(90, 38);
+            textBox_freq.Name = "textBox_freq";
+            textBox_freq.Size = new Size(125, 27);
+            textBox_freq.TabIndex = 3;
+            // 
+            // label_quantity
+            // 
+            label_quantity.AutoSize = true;
+            label_quantity.Location = new Point(8, 77);
+            label_quantity.Name = "label_quantity";
+            label_quantity.Size = new Size(74, 20);
+            label_quantity.TabIndex = 2;
+            label_quantity.Text = "số lượng :";
+            // 
+            // label_freq
+            // 
+            label_freq.AutoSize = true;
+            label_freq.Location = new Point(14, 41);
+            label_freq.Name = "label_freq";
+            label_freq.Size = new Size(68, 20);
+            label_freq.TabIndex = 1;
+            label_freq.Text = "tần suất :";
+            // 
+            // button_parameterApply
+            // 
+            button_parameterApply.Location = new Point(558, 41);
+            button_parameterApply.Name = "button_parameterApply";
+            button_parameterApply.Size = new Size(125, 50);
+            button_parameterApply.TabIndex = 0;
+            button_parameterApply.Text = "Apply";
+            button_parameterApply.UseVisualStyleBackColor = true;
+            button_parameterApply.Click += button_parameterApply_Click;
             // 
             // groupBox4
             // 
@@ -149,6 +199,7 @@
             dataGridView1.Dock = DockStyle.Fill;
             dataGridView1.Location = new Point(3, 23);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.Size = new Size(724, 149);
             dataGridView1.TabIndex = 0;
@@ -166,6 +217,7 @@
             // label_ServerStatus
             // 
             label_ServerStatus.AutoSize = true;
+            label_ServerStatus.BackColor = SystemColors.Control;
             label_ServerStatus.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label_ServerStatus.Location = new Point(29, 43);
             label_ServerStatus.Name = "label_ServerStatus";
@@ -203,18 +255,10 @@
             richTextBox1.Dock = DockStyle.Fill;
             richTextBox1.Location = new Point(3, 23);
             richTextBox1.Name = "richTextBox1";
+            richTextBox1.ReadOnly = true;
             richTextBox1.Size = new Size(724, 154);
             richTextBox1.TabIndex = 0;
             richTextBox1.Text = "";
-            // 
-            // button_parameterApply
-            // 
-            button_parameterApply.Location = new Point(558, 26);
-            button_parameterApply.Name = "button_parameterApply";
-            button_parameterApply.Size = new Size(125, 50);
-            button_parameterApply.TabIndex = 0;
-            button_parameterApply.Text = "Apply";
-            button_parameterApply.UseVisualStyleBackColor = true;
             // 
             // StockTickerServer
             // 
@@ -230,6 +274,7 @@
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
             groupBox5.ResumeLayout(false);
+            groupBox5.PerformLayout();
             groupBox4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox2.ResumeLayout(false);
@@ -257,5 +302,9 @@
         private DataGridView dataGridView1;
         private GroupBox groupBox5;
         private Button button_parameterApply;
+        private Label label_quantity;
+        private Label label_freq;
+        private TextBox textBox_quantity;
+        private TextBox textBox_freq;
     }
 }
