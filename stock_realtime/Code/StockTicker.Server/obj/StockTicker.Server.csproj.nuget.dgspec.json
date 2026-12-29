@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Server\\StockTicker.Server.csproj": {}
+  },
+  "projects": {
+    "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Server\\StockTicker.Server.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Server\\StockTicker.Server.csproj",
+        "projectName": "StockTicker.Server",
+        "projectPath": "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Server\\StockTicker.Server.csproj",
+        "packagesPath": "C:\\Users\\Thanh An\\.nuget\\packages\\",
+        "outputPath": "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Server\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Thanh An\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Shared\\StockTicker.Shared.csproj": {
+                "projectPath": "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Shared\\StockTicker.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Shared\\StockTicker.Shared.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Shared\\StockTicker.Shared.csproj",
+        "projectName": "StockTicker.Shared",
+        "projectPath": "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Shared\\StockTicker.Shared.csproj",
+        "packagesPath": "C:\\Users\\Thanh An\\.nuget\\packages\\",
+        "outputPath": "C:\\VSCode\\stock_realtime\\Code\\StockTicker.Shared\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Thanh An\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

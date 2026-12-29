@@ -1,0 +1,11 @@
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\bin\Debug\net8.0\StockTicker.Shared.deps.json
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\bin\Debug\net8.0\StockTicker.Shared.dll
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\bin\Debug\net8.0\StockTicker.Shared.pdb
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\StockTicker.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\StockTicker.Shared.AssemblyInfoInputs.cache
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\StockTicker.Shared.AssemblyInfo.cs
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\StockTicker.Shared.csproj.CoreCompileInputs.cache
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\StockTicker.Shared.dll
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\refint\StockTicker.Shared.dll
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\StockTicker.Shared.pdb
+C:\VSCode\stock_realtime\Code\StockTicker.Shared\obj\Debug\net8.0\ref\StockTicker.Shared.dll

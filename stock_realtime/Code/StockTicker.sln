@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockTicker.Shared", "StockTicker.Shared\StockTicker.Shared.csproj", "{EAA8722F-4CF4-4CAB-BF49-4981228D2D25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockTicker.Server", "StockTicker.Server\StockTicker.Server.csproj", "{754C20F0-B96A-4BB2-B0A6-5F7969551300}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EAA8722F-4CF4-4CAB-BF49-4981228D2D25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EAA8722F-4CF4-4CAB-BF49-4981228D2D25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EAA8722F-4CF4-4CAB-BF49-4981228D2D25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EAA8722F-4CF4-4CAB-BF49-4981228D2D25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{754C20F0-B96A-4BB2-B0A6-5F7969551300}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{754C20F0-B96A-4BB2-B0A6-5F7969551300}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{754C20F0-B96A-4BB2-B0A6-5F7969551300}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{754C20F0-B96A-4BB2-B0A6-5F7969551300}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
