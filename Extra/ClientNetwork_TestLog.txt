@@ -1,0 +1,74 @@
+=== Test phần mạng Client (ClientConnection, MarketDataStore) ===
+[PASS] TC1 Kết nối tới cổng không có server - state=Error, 0.03s, [STATE] Error: Không kết nối được: ConnectionRefused
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:42079...
+       | [STATE] Error: Không kết nối được: ConnectionRefused
+[PASS] TC2 Port không hợp lệ (70000) - [STATE] Error: IP hoặc port không hợp lệ
+       | [STATE] Error: IP hoặc port không hợp lệ
+[PASS] TC3 Kết nối và gửi HELLO - server nhận: HELLO Trung
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:43793...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:43793
+[PASS] TC4 Nhận SNAPSHOT 3 mã - count=3, seq=10
+       | 08:41:20.292 Nhận SNAPSHOT seq=10 gồm 3 mã
+[PASS] TC5 Nhận UPDATE seq 11 cập nhật giá AAA - AAA=10.70
+[PASS] TC6 Nhận PING thì trả PONG - server nhận: PONG
+[PASS] TC7 Frame đến từng byte, chỉ áp dụng khi nhận đủ - giữa chừng seq=11, sau cùng BBB=24.90
+[PASS] TC8 JSON hỏng bị bỏ qua, message sau vẫn nhận - 08:41:21.000 Bỏ qua message lỗi: JSON không hợp lệ: '.' is an invalid start of a value. Path: $.items[0] | LineNumber: 0 | BytePositionInLine: 41.
+       | 08:41:21.000 Bỏ qua message lỗi: JSON không hợp lệ: '.' is an invalid start of a value. Path: $.items[0] | LineNumber: 0 | BytePositionInLine: 41.
+[PASS] TC9 Giá không hợp lệ bị bỏ qua - 08:41:21.018 Bỏ qua UPDATE: giá của AAA không hợp lệ (-1)
+       | 08:41:21.018 Bỏ qua UPDATE: giá của AAA không hợp lệ (-1)
+[PASS] TC10 Phát hiện thiếu bản cập nhật (seq 13 -> 16) - GapCount=1
+       | 08:41:21.041 Thiếu bản cập nhật trước seq=16
+[PASS] TC11 Ngắt kết nối gửi BYE và đóng socket - server nhận: BYE
+       | [STATE] Disconnected: Đã ngắt kết nối
+[PASS] TC12 Server tắt đột ngột -> báo mất kết nối - [STATE] Disconnected: Server đã đóng kết nối
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:38725...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:38725
+       | 08:41:21.071 Server đã đóng kết nối
+       | [STATE] Disconnected: Server đã đóng kết nối
+[PASS] TC13 Server im lặng quá timeout (1s) - 1.0s - [STATE] Disconnected: Server không phản hồi quá 1s
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:36039...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:36039
+       | 08:41:22.095 Server không phản hồi quá 1s
+       | [STATE] Disconnected: Server không phản hồi quá 1s
+[PASS] TC14 Độ dài frame quá lớn -> ngắt kết nối - [STATE] Disconnected: Dữ liệu không hợp lệ, ngắt kết nối: Độ dài frame không hợp lệ: 10485760
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:39071...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:39071
+       | 08:41:22.117 Dữ liệu không hợp lệ, ngắt kết nối: Độ dài frame không hợp lệ: 10485760
+       | [STATE] Disconnected: Dữ liệu không hợp lệ, ngắt kết nối: Độ dài frame không hợp lệ: 10485760
+[PASS] TC15 UPDATE trước SNAPSHOT bị bỏ qua - IgnoredNoSnapshot
+[PASS] TC16 Mất kết nối -> tự kết nối lại, nạp SNAPSHOT mới - thử thất bại 2 lần trước khi server chạy lại; 08:41:22.966 Kết nối lại thành công sau 3 lần thử
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:41879...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:41879
+       | 08:41:22.140 Nhận SNAPSHOT seq=50 gồm 1 mã
+       | 08:41:22.161 Server đã đóng kết nối
+       | [STATE] Reconnecting: Server đã đóng kết nối. Thử kết nối lại lần 1 sau 0.2s...
+       | 08:41:22.366 Lần thử 1 thất bại: Không kết nối được: ConnectionRefused
+       | [STATE] Reconnecting: Server đã đóng kết nối. Thử kết nối lại lần 2 sau 0.3s...
+       | 08:41:22.667 Lần thử 2 thất bại: Không kết nối được: ConnectionRefused
+       | [STATE] Reconnecting: Server đã đóng kết nối. Thử kết nối lại lần 3 sau 0.3s...
+       | 08:41:22.966 Kết nối lại thành công sau 3 lần thử
+       | [STATE] Connected: Đã kết nối lại 127.0.0.1:41879
+       | 08:41:22.985 Nhận SNAPSHOT seq=1 gồm 2 mã
+[PASS] TC17 Bấm Ngắt khi đang kết nối lại thì dừng thử lại - state=Disconnected, số lần thử không tăng (0 -> 0)
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:45889...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:45889
+       | 08:41:23.007 Server đã đóng kết nối
+       | [STATE] Reconnecting: Server đã đóng kết nối. Thử kết nối lại lần 1 sau 0.2s...
+       | [STATE] Disconnected: Đã ngắt kết nối
+[PASS] TC18 Hết số lần thử lại (2) thì dừng - [STATE] Disconnected: Server đã đóng kết nối. Đã thử kết nối lại 2 lần không được
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:43807...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:43807
+       | 08:41:24.010 Server đã đóng kết nối
+       | [STATE] Reconnecting: Server đã đóng kết nối. Thử kết nối lại lần 1 sau 0.2s...
+       | 08:41:24.209 Lần thử 1 thất bại: Không kết nối được: ConnectionRefused
+       | [STATE] Reconnecting: Server đã đóng kết nối. Thử kết nối lại lần 2 sau 0.3s...
+       | 08:41:24.511 Lần thử 2 thất bại: Không kết nối được: ConnectionRefused
+       | [STATE] Disconnected: Server đã đóng kết nối. Đã thử kết nối lại 2 lần không được
+[PASS] TC19 Đo msg/s, KB/s, độ trễ - tổng=21, 21.0 msg/s, 3.13 KB/s, trễ TB=5.3 ms, max=6.0 ms
+       | [STATE] Connecting: Đang kết nối tới 127.0.0.1:40389...
+       | [STATE] Connected: Đã kết nối 127.0.0.1:40389
+       | 08:41:24.527 Nhận SNAPSHOT seq=0 gồm 1 mã
+[PASS] TC20 ClientStats tính theo cửa sổ 1 giây - 9 msg/s, trễ TB=20 ms, tổng=10
+       | [STATE] Disconnected: Đã ngắt kết nối
+
+Kết quả: 20 PASS, 0 FAIL
